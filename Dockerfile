@@ -1,6 +1,6 @@
 # Cf. https://github.com/Harvester57/docker-cmake/pkgs/container/docker-cmake
 ARG BUILDKIT_SBOM_SCAN_STAGE=true
-FROM ghcr.io/harvester57/docker-cmake:latest@sha256:ba89e520e426dfe94a31d0e8291a51aad1ee8368443b1192cf3760c8d56f690f AS builder
+FROM ghcr.io/harvester57/docker-cmake:latest@sha256:b873b28a0c52e75112441e98fc4db94822daf291396c8e673229771088195185 AS builder
 
 ENV DEBIAN_FRONTEND=noninteractive
 
@@ -25,7 +25,7 @@ RUN \
     make -j$(getconf _NPROCESSORS_ONLN) && \
     checkinstall -D -y --fstrans=yes --install=no --default --nodoc --pkgversion="1.0" --reset-uids=yes --pkgname=admxlint --pkglicense=GPL
 
-FROM dhi.io/debian-base:trixie-dev@sha256:c0157ccf600227f3f7dd2e58136f4b924f32292773284d13496913ca43fd3258
+FROM dhi.io/debian-base:trixie-dev@sha256:5fbec5f3752775a7026a08cabab0b484b5286d808adc207538a97422c92fcd5f
 
 LABEL org.opencontainers.image.authors="Florian Stosse <florian.stosse@gmail.com>"
 LABEL org.opencontainers.image.created="2026-10-24"
